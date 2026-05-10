@@ -1,0 +1,297 @@
+/* =========================================
+   SMART FOOD BUDGET PLANNER
+   CLEAN STYLE.CSS (TUTORIAL + CREATE ONLY)
+========================================= */
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   HERO / HEADER
+========================= */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn,
+.search-section button,
+form button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover,
+.search-section button:hover,
+form button:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+/* =========================
+   MAIN CONTAINERS
+========================= */
+.tutorial-container,
+.create-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* =========================
+   CARDS (UNIFIED)
+========================= */
+.tutorial-card,
+.recipe-card,
+.form-card,
+.preview-card {
+    background: white;
+    width: 80%;
+    max-width: 850px;
+    margin: 20px 0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.18);
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.tutorial-card:hover,
+.recipe-card:hover,
+.form-card:hover,
+.preview-card:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================
+   TITLES
+========================= */
+.tutorial-card h2,
+.recipe-card h3,
+.form-card h2,
+.preview-card h2 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   TEXT
+========================= */
+.tutorial-card p,
+.recipe-card p,
+.preview-card p {
+    line-height: 1.7;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+
+.tutorial-card ul,
+.tutorial-card ol {
+    margin-left: 20px;
+    line-height: 1.8;
+}
+
+/* =========================
+   LINKS
+========================= */
+.recipe-card a,
+.preview-card a {
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.recipe-card a:hover,
+.preview-card a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   VIDEO SECTION
+========================= */
+.video-section {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+    width: 100%;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+/* =========================
+   SEARCH (KEEP ONLY NEEDED)
+========================= */
+.search-section {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.88);
+    margin: 30px auto;
+    width: 80%;
+    max-width: 850px;
+    border-radius: 12px;
+}
+
+.search-section input {
+    width: 65%;
+    max-width: 500px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* =========================
+   COMMUNITY / USER SECTION
+========================= */
+.community-recipes,
+.user-guide {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.88);
+    margin-top: 40px;
+}
+
+#recipeList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.88);
+    margin-top: 40px;
+}
+
+/* =========================
+   HIDDEN
+========================= */
+.hidden {
+    display: none;
+}
+
+/* =========================
+   EMPTY TEXT
+========================= */
+#recipeList p {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 70%;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .tutorial-card,
+    .recipe-card,
+    .form-card,
+    .preview-card {
+        width: 95%;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+}
+
+/* =========================
+   button for delete (red)
+   button for edit (green) - already defined as .btn
+========================= */
+
+.btn-danger {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* align buttons nicely */
+.recipe-card button {
+    margin-top: 10px;
+    margin-right: 10px;
+}

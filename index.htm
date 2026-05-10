@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Budget Planner</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <h1>Smart Food Budget Planner</h1>
+        <p>Plan your meals smarter, manage your budget, reduce food waste.</p>
+        <a href="#planner-section" class="btn scroll-btn">Get Started</a>
+    </header>
+
+    <!-- GUIDE -->
+    <section class="guide">
+        <h2>How to Use</h2>
+        <ol>
+            <li>Enter your name and budget details.</li>
+            <li>Input your available ingredients.</li>
+            <li>Generate meal plan based on budget.</li>
+            <li>View food tutorials.</li>
+            <li>Create and edit recipes.</li>
+        </ol>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="planner-section" class="planner-container">
+
+        <h2>Budget & Meal Planner</h2>
+
+        <form id="budgetForm">
+
+            <input type="text" id="username" placeholder="Enter Your Name" required>
+            <input type="number" id="budget" placeholder="Total Budget (RM)" required>
+            <input type="number" id="spent" placeholder="Spent So Far (RM)" required>
+            <input type="number" id="daysLeft" placeholder="Days Left" required>
+            <input type="text" id="ingredients" placeholder="Ingredients (egg, rice, bread)" required>
+
+            <button type="button" onclick="generateMealPlan()">Generate Meal Plan</button>
+
+        </form>
+    </section>
+
+    <!-- RESULT -->
+    <section class="result-section">
+        <div id="resultBox" class="result-box hidden">
+
+            <h2>Your Plan</h2>
+
+            <p id="welcomeUser"></p>
+            <p id="remainingBudget"></p>
+            <p id="dailyBudget"></p>
+            <p id="budgetStatus"></p>
+
+            <h3>Matching Recipes</h3>
+            <ul id="mealPlan"></ul>
+
+        </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="navigation-buttons">
+
+        <a href="tutorial.htm" class="btn">View Tutorial</a>
+        <a href="create.htm" class="btn">Create Tutorial</a>
+        <a href="edit.htm" class="btn">Edit Tutorial</a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Smart Food Budget Planner | Innovation Project</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        document.querySelector('.scroll-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#planner-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function getAllRecipes() {
+
+            const userRecipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+            const systemRecipes = [
+                { recipeName: "Egg Fried Rice", ingredients: "egg, rice, soy sauce" },
+                { recipeName: "Bread Sandwich", ingredients: "bread, egg, tuna" },
+                { recipeName: "Tomato Egg Stir Fry", ingredients: "tomato, egg" },
+                { recipeName: "Chicken Rice", ingredients: "chicken, rice" },
+                { recipeName: "Vegetable Pasta", ingredients: "pasta, tomato, garlic" }
+            ];
+
+            return [...systemRecipes, ...userRecipes];
+        }
+
+        function generateMealPlan() {
+
+            const username = document.getElementById("username").value;
+            const budget = parseFloat(document.getElementById("budget").value);
+            const spent = parseFloat(document.getElementById("spent").value);
+            const daysLeft = parseInt(document.getElementById("daysLeft").value);
+            const input = document.getElementById("ingredients").value.toLowerCase();
+
+            if (!username || isNaN(budget) || isNaN(spent) || isNaN(daysLeft)) {
+                alert("Please fill all fields correctly.");
+                return;
+            }
+
+            const remaining = budget - spent;
+            const daily = (remaining / daysLeft).toFixed(2);
+
+            const ingredients = input.split(",").map(i => i.trim());
+
+            const allRecipes = getAllRecipes();
+
+            let matched = allRecipes.filter(recipe =>
+                ingredients.some(ing =>
+                    recipe.ingredients.toLowerCase().includes(ing)
+                )
+            );
+
+            document.getElementById("resultBox").classList.remove("hidden");
+
+            document.getElementById("welcomeUser").innerText = `Hello, ${username}!`;
+            document.getElementById("remainingBudget").innerText = `Remaining: RM ${remaining.toFixed(2)}`;
+            document.getElementById("dailyBudget").innerText = `Daily Budget: RM ${daily}`;
+
+            document.getElementById("budgetStatus").innerText =
+                daily < 5 ? "Critical Budget" :
+                daily < 10 ? "Moderate Budget" :
+                "Healthy Budget";
+
+            const list = document.getElementById("mealPlan");
+            list.innerHTML = "";
+
+            if (matched.length === 0) {
+                list.innerHTML = "<li>No matching recipes found.</li>";
+                return;
+            }
+
+            matched.forEach(r => {
+                const li = document.createElement("li");
+                li.textContent = r.recipeName;
+                list.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
