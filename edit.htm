@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Recipes | Smart Food Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="hero">
+        <h1>Edit Your Recipes</h1>
+        <p>Update or delete your community submitted recipes.</p>
+        <a href="index.htm" class="btn">Back to Home</a>
+    </header>
+
+    <!-- Recipe List -->
+    <section class="community-recipes">
+        <h2>Your Submitted Recipes</h2>
+        <div id="recipeList"></div>
+    </section>
+
+    <!-- Edit Form -->
+    <section class="create-container">
+        <div class="form-card">
+            <h2>Edit Recipe</h2>
+
+            <form id="editForm">
+
+                <input type="hidden" id="editIndex">
+
+                <label>Recipe Name:</label>
+                <input type="text" id="recipeName" required>
+
+                <label>Ingredients:</label>
+                <textarea id="ingredients" rows="3" required></textarea>
+
+                <label>Description:</label>
+                <textarea id="description" rows="5" required></textarea>
+
+                <label>YouTube Link:</label>
+                <input type="url" id="videoLink">
+
+                <br><br>
+                <button type="button" onclick="saveEdit()">Save Changes</button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script>
+        function loadRecipes() {
+
+            const recipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+            const list = document.getElementById("recipeList");
+
+            list.innerHTML = "";
+
+            if (recipes.length === 0) {
+                list.innerHTML = "<p>No recipes found.</p>";
+                return;
+            }
+
+            recipes.forEach((r, index) => {
+                list.innerHTML += `
+                    <div class="recipe-card">
+                        <h3>${r.recipeName}</h3>
+                        <p><strong>Ingredients:</strong> ${r.ingredients}</p>
+                        <p><strong>Description:</strong> ${r.description}</p>
+
+                        <button class="btn" onclick="editRecipe(${index})">Edit</button>
+                        <button class="btn-danger" onclick="deleteRecipe(${index})">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        function editRecipe(index) {
+
+            const recipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+            const r = recipes[index];
+
+            document.getElementById("editIndex").value = index;
+            document.getElementById("recipeName").value = r.recipeName;
+            document.getElementById("ingredients").value = r.ingredients;
+            document.getElementById("description").value = r.description;
+            document.getElementById("videoLink").value = r.videoLink || "";
+
+            window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        }
+
+        function saveEdit() {
+
+            const index = document.getElementById("editIndex").value;
+
+            let recipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+            recipes[index] = {
+                recipeName: document.getElementById("recipeName").value,
+                ingredients: document.getElementById("ingredients").value,
+                description: document.getElementById("description").value,
+                videoLink: document.getElementById("videoLink").value
+            };
+
+            localStorage.setItem("tutorials", JSON.stringify(recipes));
+
+            alert("Recipe updated!");
+
+            loadRecipes();
+            document.getElementById("editForm").reset();
+        }
+
+        function deleteRecipe(index) {
+
+            let recipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+            if (confirm("Delete this recipe?")) {
+                recipes.splice(index, 1);
+                localStorage.setItem("tutorials", JSON.stringify(recipes));
+                loadRecipes();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadRecipes);
+    </script>
+
+</body>
+</html>

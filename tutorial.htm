@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Tutorials | Smart Food Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="hero">
+        <h1>Food Tutorials & Budget Recipes</h1>
+        <p>Search recipes by ingredients and explore budget-friendly meals.</p>
+        <a href="index.htm" class="btn">🏠 Back to Home</a>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <input type="text" id="searchInput" placeholder="Search by recipe name or ingredient...">
+        <button onclick="searchRecipes()">Search</button>
+    </section>
+
+    <!-- Recipe Display -->
+    <section class="community-recipes">
+        <h2>Recipes</h2>
+        <div id="recipeList">
+            <p>Please search for a recipe.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>2026 Smart Food Budget Planner | Food Tutorial System</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        // =========================
+        // GET ALL RECIPES (SYSTEM + USER)
+        // =========================
+        function getAllRecipes() {
+
+            const userRecipes = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+            const systemRecipes = [
+                {
+                    recipeName: "Egg Fried Rice",
+                    ingredients: "rice, eggs, soy sauce, vegetables",
+                    description: "Heat oil, cook eggs, mix rice and stir fry.",
+                    videoLink: "https://youtube.com/shorts/CJauy8hpANQ"
+                },
+                {
+                    recipeName: "Budget Bread Sandwich",
+                    ingredients: "bread, egg, tuna, vegetables, mayonnaise",
+                    description: "Prepare ingredients and assemble sandwich.",
+                    videoLink: "https://youtu.be/CRSdpY_vI1s"
+                },
+                {
+                    recipeName: "Simple Tomato Pasta",
+                    ingredients: "pasta, tomatoes, garlic, salt",
+                    description: "Boil pasta and mix with tomato sauce.",
+                    videoLink: "https://youtu.be/4CClLjM6UQc"
+                }
+            ];
+
+            return [...systemRecipes, ...userRecipes];
+        }
+
+        // =========================
+        // LOAD RESULTS
+        // =========================
+        function loadRecipes(filteredRecipes) {
+
+            const recipeList = document.getElementById("recipeList");
+            recipeList.innerHTML = "";
+
+            // ❗ BEFORE SEARCH
+            if (!filteredRecipes) {
+                recipeList.innerHTML = "<p>Please search for a recipe.</p>";
+                return;
+            }
+
+            // ❗ NO RESULT
+            if (filteredRecipes.length === 0) {
+                recipeList.innerHTML = "<p>No matching recipes found.</p>";
+                return;
+            }
+
+            // SHOW RESULTS
+            filteredRecipes.forEach(recipe => {
+                recipeList.innerHTML += `
+                    <div class="recipe-card">
+                        <h3>${recipe.recipeName}</h3>
+
+                        <p><strong>Ingredients:</strong> ${recipe.ingredients}</p>
+                        <p><strong>Description:</strong> ${recipe.description}</p>
+
+                        ${
+                            recipe.videoLink
+                            ? `<a href="${recipe.videoLink}" target="_blank">Watch Tutorial</a>`
+                            : "<p>No video link provided.</p>"
+                        }
+                    </div>
+                `;
+            });
+        }
+
+        // =========================
+        // SEARCH FUNCTION
+        // =========================
+        function searchRecipes() {
+
+            const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+            const allRecipes = getAllRecipes();
+
+            const filtered = allRecipes.filter(recipe =>
+                recipe.recipeName.toLowerCase().includes(keyword) ||
+                recipe.ingredients.toLowerCase().includes(keyword) ||
+                recipe.description.toLowerCase().includes(keyword)
+            );
+
+            loadRecipes(filtered);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Food Tutorial | Smart Food Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="hero">
+        <h1>Create Your Food Tutorial</h1>
+        <p>Share your budget-friendly recipes and help others plan smarter meals.</p>
+        <a href="index.htm" class="btn">🏠 Back to Home</a>
+    </header>
+
+    <!-- Tutorial Creation Form -->
+    <main class="create-container">
+        <section class="form-card">
+            <h2>Submit a New Recipe</h2>
+
+            <form id="tutorialForm">
+
+                <!-- Recipe Name -->
+                <label for="recipeName">Recipe Name:</label>
+                <input type="text" id="recipeName" placeholder="Enter recipe name" required>
+
+                <!-- Ingredients -->
+                <label for="ingredients">Ingredients:</label>
+                <textarea id="ingredients" rows="4" placeholder="List ingredients separated by commas" required></textarea>
+
+                <!-- Description -->
+                <label for="description">Recipe Steps / Description:</label>
+                <textarea id="description" rows="6" placeholder="Write recipe instructions here..." required></textarea>
+
+                <!-- YouTube Link -->
+                <label for="videoLink">YouTube Tutorial Link (Optional):</label>
+                <input type="url" id="videoLink" placeholder="Paste YouTube link here">
+
+                <br><br>
+                <!-- Submit Button -->
+                <button type="button" onclick="saveTutorial()">Submit Tutorial</button>
+
+            </form>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-card hidden" id="previewCard">
+            <h2>Tutorial Preview</h2>
+
+            <p><strong>Recipe Name:</strong> <span id="previewName"></span></p>
+
+            <p><strong>Ingredients:</strong></p>
+            <p id="previewIngredients"></p>
+
+            <p><strong>Description:</strong></p>
+            <p id="previewDescription"></p>
+
+            <p><strong>YouTube Link:</strong></p>
+            <p id="previewLink"></p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Food Budget Planner | User Recipe Contribution</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function saveTutorial() {
+            const recipeName = document.getElementById("recipeName").value.trim();
+            const ingredients = document.getElementById("ingredients").value.trim();
+            const description = document.getElementById("description").value.trim();
+            const videoLink = document.getElementById("videoLink").value.trim();
+
+            // Validation
+            if (!recipeName || !ingredients || !description) {
+                alert("Please fill in all required fields.");
+                return;
+            }
+
+            // Save to localStorage
+            const tutorialData = {
+                recipeName,
+                ingredients,
+                description,
+                videoLink
+            };
+
+            let tutorials = JSON.parse(localStorage.getItem("tutorials")) || [];
+            tutorials.push(tutorialData);
+            localStorage.setItem("tutorials", JSON.stringify(tutorials));
+
+            // Show Preview
+            document.getElementById("previewCard").classList.remove("hidden");
+            document.getElementById("previewName").innerText = recipeName;
+            document.getElementById("previewIngredients").innerText = ingredients;
+            document.getElementById("previewDescription").innerText = description;
+
+            if (videoLink) {
+                document.getElementById("previewLink").innerHTML =
+                    `<a href="${videoLink}" target="_blank">${videoLink}</a>`;
+            } else {
+                document.getElementById("previewLink").innerText = "No video link provided.";
+            }
+
+            alert("Tutorial submitted successfully!");
+
+            // Reset Form
+            document.getElementById("tutorialForm").reset();
+        }
+    </script>
+
+</body>
+</html>
