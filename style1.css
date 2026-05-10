@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.85);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+/* GUIDE */
+.guide {
+    padding: 40px;
+    background: white;
+    text-align: center;
+}
+
+.guide ol {
+    display: inline-block;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+/* FORM */
+.planner-container {
+    padding: 40px;
+    text-align: center;
+}
+
+form {
+    background: white;
+    display: inline-flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    gap: 12px;
+}
+
+form input {
+    width: 260px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+form button:hover {
+    background: #45a049;
+}
+
+/* RESULT */
+.result-section {
+    text-align: center;
+    padding: 30px;
+}
+
+.result-box {
+    background: white;
+    display: inline-block;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+/* NAVIGATION */
+.navigation-buttons {
+    text-align: center;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.8);
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}
